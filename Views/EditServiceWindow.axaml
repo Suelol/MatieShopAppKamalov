@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MatieShopApp.Views.EditServiceWindow"
+        Title="Услуга"
+        Width="520"
+        Height="560"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="White">
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto,Auto" RowSpacing="12">
+    <StackPanel Spacing="8">
+      <TextBlock Text="Название" FontWeight="SemiBold" Foreground="Black" />
+      <TextBox x:Name="nameBox" Watermark="Название услуги" Foreground="Black" Background="White" />
+      <TextBlock Text="Описание" FontWeight="SemiBold" Foreground="Black" />
+      <TextBox x:Name="descriptionBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" Watermark="Описание"
+               Foreground="Black" Background="White" />
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Text="Цена" FontWeight="SemiBold" Foreground="Black" />
+          <TextBox x:Name="priceBox" Watermark="0" Foreground="Black" Background="White" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="4">
+          <TextBlock Text="Длительность (мин)" FontWeight="SemiBold" Foreground="Black" />
+          <TextBox x:Name="durationBox" Watermark="60" Foreground="Black" Background="White" />
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Background="White">
+      <StackPanel Spacing="12">
+        <TextBlock Text="Коллекции" FontWeight="SemiBold" Foreground="Black" />
+        <StackPanel x:Name="collectionsPanel" Spacing="4" />
+        <TextBlock Text="Мастера" FontWeight="SemiBold" Foreground="Black" />
+        <StackPanel x:Name="mastersPanel" Spacing="4" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <TextBlock x:Name="errorText" Grid.Row="2" Foreground="DarkRed" TextWrapping="Wrap" />
+
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="cancelButton" Content="Отмена" MinWidth="100" Background="White" Foreground="Black"
+              BorderBrush="#CCCCCC" BorderThickness="1" />
+      <Button x:Name="saveButton" Content="Сохранить" MinWidth="100" Background="White" Foreground="Black"
+              BorderBrush="Black" BorderThickness="1" />
+    </StackPanel>
+  </Grid>
+</Window>

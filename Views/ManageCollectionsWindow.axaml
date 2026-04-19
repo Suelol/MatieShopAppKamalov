@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:data="clr-namespace:MatieShopApp.Data"
+        x:Class="MatieShopApp.Views.ManageCollectionsWindow"
+        Title="Коллекции"
+        Width="440"
+        Height="480"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="White">
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="10">
+    <TextBlock Text="Существующие коллекции" FontWeight="SemiBold" Foreground="Black" />
+    <ListBox x:Name="collectionsList" Grid.Row="1" Background="White" Foreground="Black" BorderBrush="#E0E0E0"
+             SelectionMode="Single">
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="data:Collection">
+          <TextBlock Text="{Binding Name}" Padding="4,2" />
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Grid.Row="2" Spacing="6">
+      <TextBlock Text="Новая коллекция" FontWeight="SemiBold" Foreground="Black" />
+      <TextBox x:Name="newNameBox" Watermark="Название" MaxLength="50" Foreground="Black" Background="White" />
+    </StackPanel>
+    <TextBlock x:Name="errorText" Grid.Row="3" Foreground="DarkRed" TextWrapping="Wrap" MinHeight="20" />
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="deleteButton" Content="Удалить выбранную" MinWidth="140" Background="White" Foreground="Black"
+              BorderBrush="#CC4444" BorderThickness="1" />
+      <Button x:Name="closeButton" Content="Закрыть" MinWidth="100" Background="White" Foreground="Black"
+              BorderBrush="#CCCCCC" BorderThickness="1" />
+      <Button x:Name="addButton" Content="Добавить" MinWidth="100" Background="White" Foreground="Black"
+              BorderBrush="Black" BorderThickness="1" />
+    </StackPanel>
+  </Grid>
+</Window>

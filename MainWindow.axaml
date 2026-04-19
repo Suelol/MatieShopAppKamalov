@@ -1,0 +1,199 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:MatieShopApp.ViewModels"
+        x:Class="MatieShopApp.MainWindow"
+        x:Name="rootWin"
+        
+        Title="Матье"
+        Width="1100"
+        Height="700"
+        MinWidth="1100"
+        MinHeight="700"
+        MaxWidth="1100"
+        MaxHeight="700"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="White">
+
+  <Window.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="Black" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#CCCCCC" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.tabHeader">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="12,10,12,6" />
+      <Setter Property="Foreground" Value="Black" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="Button.pageNav">
+      <Setter Property="Background" Value="#EEEEEE" />
+      <Setter Property="Foreground" Value="#444444" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="BorderBrush" Value="#D0D0D0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+  </Window.Styles>
+
+  <Border BorderBrush="#E0E0E0" BorderThickness="1" Background="White">
+    <Grid RowDefinitions="40,*">
+      <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Background="White"
+            PointerPressed="titleBar_OnPointerPressed">
+        <TextBlock Text="Матье" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="15" Foreground="Black" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="0">
+          <Button x:Name="minimizeButton" Content="Свернуть" Padding="12,6" Background="White"
+                  Foreground="Black" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="0" />
+          <Button x:Name="closeButton" Content="Закрыть" Padding="12,6" Background="White"
+                  Foreground="Black" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="0" />
+        </StackPanel>
+      </Grid>
+
+      <Grid Grid.Row="1" ColumnDefinitions="200,*,280">
+        <Border Grid.Column="0" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0" Background="White">
+          <Grid Margin="12" RowDefinitions="Auto,Auto,*,Auto" VerticalAlignment="Stretch">
+            <TextBlock FontSize="15" Foreground="Black" Margin="0,0,0,10" />
+            <Border Grid.Row="1" Height="120" Background="White" CornerRadius="0" Margin="0,0,0,0" Padding="8"
+                    BorderBrush="Black" BorderThickness="1">
+              <Image x:Name="logoImage" Stretch="Uniform" MaxHeight="104" HorizontalAlignment="Center"
+                     VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Spacing="10">
+              <Button x:Name="servicesNavButton" Content="Услуги" HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center" Padding="10,10" Background="White" Foreground="Black"
+                      BorderBrush="Black" BorderThickness="1" />
+              <Button x:Name="exitButton" Content="Выход" HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Center" Padding="10,10" Background="White" Foreground="Black"
+                      BorderBrush="Black" BorderThickness="1" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="12,12,12,12" RowDefinitions="Auto,*">
+          <!-- Вкладки-направления: кнопки + синяя полоса активной -->
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="0" Margin="0,0,0,12">
+            <StackPanel Spacing="0">
+              <Button Classes="tabHeader" Content="Кастом" Command="{Binding SetDirectionTabCommand}"
+                      CommandParameter="0" />
+              <Border Height="3" Background="#1565C0" CornerRadius="1"
+                      IsVisible="{Binding IsCustomTabActive}" />
+            </StackPanel>
+            <StackPanel Margin="16,0,0,0" Spacing="0">
+              <Button Classes="tabHeader" Content="Косплей" Command="{Binding SetDirectionTabCommand}"
+                      CommandParameter="1" />
+              <Border Height="3" Background="#1565C0" CornerRadius="1"
+                      IsVisible="{Binding IsCosplayTabActive}" />
+            </StackPanel>
+          </StackPanel>
+
+          <ListBox Grid.Row="1" x:Name="servicesList" ItemsSource="{Binding Items}" Background="White"
+                   BorderThickness="0" SelectionMode="Single" DoubleTapped="servicesList_OnDoubleTapped">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,0,0,10" />
+                <Setter Property="Background" Value="White" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="{x:Type vm:ServiceRowViewModel}">
+                <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="4" Padding="12">
+                  <Grid ColumnDefinitions="96,*,Auto" MinHeight="112">
+                    <Border Grid.Column="0" Width="96" Height="96" Background="White" CornerRadius="2"
+                            BorderBrush="#E0E0E0" BorderThickness="1">
+                      <Panel>
+                        <Image Width="96" Height="96" Stretch="UniformToFill"
+                               Source="{Binding Thumbnail}"
+                               IsVisible="{Binding HasPhoto}" />
+                        <TextBlock Text="Фото" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="Black"
+                                   IsVisible="{Binding ShowPlaceholder}" />
+                      </Panel>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="14,0,12,0" VerticalAlignment="Top" Spacing="4">
+                      <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="16" TextWrapping="Wrap"
+                                 Foreground="Black" />
+                      <TextBlock Text="{Binding DescriptionLine}" Foreground="Black" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding UpdatedLine}" Foreground="Black" FontSize="12" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <Grid Grid.Column="2" RowDefinitions="Auto,*,Auto" MinWidth="132">
+                      <Button Grid.Row="0" HorizontalAlignment="Right" Content="Редактировать" Padding="10,6"
+                              Background="White" Foreground="Black" BorderBrush="#CCCCCC"
+                              Click="editServiceButton_OnClick"
+                              Tag="{Binding}" />
+                      <TextBlock Grid.Row="2" Text="{Binding PriceLine}" FontWeight="SemiBold" FontSize="14"
+                                 HorizontalAlignment="Right" VerticalAlignment="Bottom" TextAlignment="Right"
+                                 TextWrapping="Wrap" Foreground="Black" />
+                    </Grid>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+
+        <Border Grid.Column="2" BorderBrush="#E0E0E0" BorderThickness="1,0,0,0" Background="White" Padding="12">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" RowSpacing="12">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Поиск" FontWeight="SemiBold" Foreground="Black" />
+              <TextBox Text="{Binding SearchText}" Watermark="По названию" Foreground="Black" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Spacing="6">
+              <TextBlock Text="Коллекция" FontWeight="SemiBold" Foreground="Black" />
+              <ComboBox ItemsSource="{Binding CollectionOptions}"
+                        SelectedItem="{Binding SelectedCollectionOption}"
+                        Foreground="Black" Background="White">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate DataType="{x:Type vm:CollectionOptionViewModel}">
+                    <TextBlock Text="{Binding Label}" Foreground="Black" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+
+            <Button x:Name="sortOrderButton" Grid.Row="2" Content="{Binding SortModeCaption}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10,8"
+                    Background="White" Foreground="Black" BorderBrush="#CCCCCC"
+                    Click="sortOrderButton_OnClick" />
+
+            <Button x:Name="addServiceButton" Grid.Row="3" Content="Добавить услугу"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,10"
+                    Background="White" Foreground="Black" BorderBrush="Black" BorderThickness="1"
+                    FontWeight="SemiBold"
+                    Click="addServiceButton_OnClick" />
+
+            <Button x:Name="manageCollectionsButton" Grid.Row="4" Content="Управление коллекциями"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="10,8"
+                    Background="White" Foreground="Black" BorderBrush="#CCCCCC"
+                    Click="manageCollectionsButton_OnClick" />
+
+            <StackPanel Grid.Row="5" Spacing="12" Margin="0,4,0,0">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="0">
+                <TextBlock VerticalAlignment="Center" Text="{Binding RangeCountPart}" Foreground="#A0522D"
+                           FontSize="14" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding RangeTotalPart}" Foreground="Black"
+                           FontSize="14" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+                <Button x:Name="prevPageButton" Width="48" Height="48" Classes="pageNav" Content="‹" FontSize="22"
+                        Click="prevPageButton_OnClick" ToolTip.Tip="Предыдущая страница" />
+                <Button x:Name="nextPageButton" Width="48" Height="48" Classes="pageNav" Content="›" FontSize="22"
+                        Click="nextPageButton_OnClick" ToolTip.Tip="Следующая страница" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>
